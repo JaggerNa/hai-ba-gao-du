@@ -1,0 +1,152 @@
+.camera-page {
+  padding-bottom: 24rpx;
+}
+
+.preview-shell {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+  min-height: 420rpx;
+}
+
+.preview-shell.aspect-full {
+  height: 72vh;
+}
+
+.preview-shell.aspect-43 {
+  height: 0;
+  padding-bottom: 75%;
+}
+
+.preview-shell.aspect-11 {
+  height: 0;
+  padding-bottom: 100%;
+}
+
+.cam {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.preview-shell.aspect-full .cam {
+  position: relative;
+  height: 72vh;
+}
+
+.cam-fallback {
+  min-height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  color: var(--muted);
+  padding: 40rpx;
+}
+
+.wm-overlay {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 28rpx;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.wm-overlay.style-minimal .wm-line.brand {
+  display: none;
+}
+
+.wm-overlay.style-card {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.wm-overlay.style-film .wm-line {
+  letter-spacing: 2rpx;
+}
+
+.wm-line {
+  font-size: 22rpx;
+  line-height: 1.45;
+  margin-top: 4rpx;
+}
+
+.wm-line.brand {
+  font-size: 20rpx;
+  opacity: 0.85;
+}
+
+.wm-line.alt {
+  font-size: 34rpx;
+  font-weight: 650;
+}
+
+.countdown-cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+  font-weight: 700;
+}
+
+.toolbar {
+  margin-top: 24rpx;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.chip {
+  margin: 0;
+  padding: 0 20rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 22rpx;
+  background: rgba(22, 40, 32, 0.95);
+  color: var(--accent-soft);
+  border: 1rpx solid var(--line);
+  border-radius: 12rpx;
+}
+
+.shutter-row {
+  margin-top: 28rpx;
+}
+
+.shutter {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #c4d86a, #8faf4a);
+  color: #122018;
+  font-size: 34rpx;
+  font-weight: 700;
+  border: none;
+}
+
+.offscreen-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+}

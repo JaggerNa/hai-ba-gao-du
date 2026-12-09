@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/camera/camera",
+    "pages/compass/compass",
+    "pages/sun/sun",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "海拔高度",
+    "navigationBarBackgroundColor": "#0f1c17",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f1c17",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a9a92",
+    "selectedColor": "#d4e8c2",
+    "backgroundColor": "#0f1c17",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "相机",
+        "iconPath": "assets/tab-camera.png",
+        "selectedIconPath": "assets/tab-camera-active.png"
+      },
+      {
+        "pagePath": "pages/compass/compass",
+        "text": "罗盘",
+        "iconPath": "assets/tab-compass.png",
+        "selectedIconPath": "assets/tab-compass-active.png"
+      },
+      {
+        "pagePath": "pages/sun/sun",
+        "text": "日光",
+        "iconPath": "assets/tab-sun.png",
+        "selectedIconPath": "assets/tab-sun-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "assets/tab-settings.png",
+        "selectedIconPath": "assets/tab-settings-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于显示当前海拔与位置"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

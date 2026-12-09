@@ -1,0 +1,81 @@
+.sun .heading {
+  font-size: 40rpx;
+  font-weight: 650;
+  color: #d4e8c2;
+}
+
+.empty {
+  margin-top: 80rpx;
+}
+
+.empty-text {
+  color: var(--muted);
+  margin-bottom: 32rpx;
+  line-height: 1.6;
+}
+
+.status-card {
+  margin-top: 48rpx;
+  padding: 36rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.status-label {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.status-value {
+  margin-top: 12rpx;
+  font-size: 56rpx;
+  font-weight: 650;
+  color: #c4d86a;
+}
+
+.countdown {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+}
+
+.next-name {
+  margin-top: 8rpx;
+}
+
+.grid {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 36rpx;
+}
+
+.cell {
+  flex: 1;
+  padding: 24rpx 0;
+}
+
+.cell-label {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.cell-value {
+  margin-top: 8rpx;
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--line);
+}
+
+.section-title {
+  font-size: 30rpx;
+  color: var(--accent-soft);
+  margin-bottom: 12rpx;
+}
+
+.line {
+  padding: 8rpx 0;
+  font-size: 28rpx;
+}

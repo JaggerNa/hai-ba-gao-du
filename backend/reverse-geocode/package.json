@@ -1,0 +1,14 @@
+{
+  "name": "hai-ba-reverse-geocode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "自有逆地理代理：UA、缓存、限流；V1 可指向公共 Nominatim，生产请自建",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

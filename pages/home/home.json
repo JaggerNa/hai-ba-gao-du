@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "海拔高度",
+  "usingComponents": {
+    "mini-compass": "/components/mini-compass/mini-compass"
+  }
+}

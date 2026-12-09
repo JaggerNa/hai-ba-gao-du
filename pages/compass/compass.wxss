@@ -1,0 +1,110 @@
+.compass .heading {
+  font-size: 40rpx;
+  font-weight: 650;
+  color: #d4e8c2;
+}
+
+.dial-wrap {
+  margin: 64rpx auto 0;
+  width: 480rpx;
+  height: 480rpx;
+  position: relative;
+}
+
+.dial {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3rpx solid rgba(212, 232, 194, 0.28);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(50, 78, 55, 0.55), rgba(10, 18, 14, 0.95));
+  position: relative;
+  transition: transform 0.1s linear;
+  box-sizing: border-box;
+}
+
+.mark {
+  position: absolute;
+  font-size: 28rpx;
+  color: #e8f0e6;
+  font-weight: 600;
+}
+
+.mark.n { top: 28rpx; left: 50%; transform: translateX(-50%); color: #e07060; }
+.mark.e { right: 32rpx; top: 50%; transform: translateY(-50%); }
+.mark.s { bottom: 28rpx; left: 50%; transform: translateX(-50%); }
+.mark.w { left: 32rpx; top: 50%; transform: translateY(-50%); }
+
+.spoke {
+  position: absolute;
+  left: 50%;
+  top: 70rpx;
+  width: 4rpx;
+  height: 170rpx;
+  background: linear-gradient(#e07060, transparent);
+  transform: translateX(-50%);
+}
+
+.spoke.s2 {
+  top: auto;
+  bottom: 70rpx;
+  height: 140rpx;
+  background: linear-gradient(transparent, rgba(212, 232, 194, 0.55));
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24rpx;
+  height: 24rpx;
+  margin: -12rpx 0 0 -12rpx;
+  border-radius: 50%;
+  background: #c4d86a;
+}
+
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: -8rpx;
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-top: 28rpx solid #c4d86a;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.readout {
+  margin-top: 48rpx;
+  text-align: center;
+}
+
+.deg {
+  font-size: 72rpx;
+  font-weight: 650;
+  letter-spacing: 2rpx;
+}
+
+.dir {
+  margin-top: 8rpx;
+  font-size: 32rpx;
+  color: var(--accent-soft);
+}
+
+.info {
+  margin-top: 48rpx;
+  border-top: 1rpx solid var(--line);
+  padding-top: 24rpx;
+}
+
+.info .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.info .label {
+  color: var(--muted);
+}

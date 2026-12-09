@@ -1,0 +1,10 @@
+<view class="mini-compass">
+  <view class="ring" style="transform: rotate({{ -direction }}deg);">
+    <view class="tick n">N</view>
+    <view class="tick e">E</view>
+    <view class="tick s">S</view>
+    <view class="tick w">W</view>
+    <view class="needle"></view>
+  </view>
+  <view class="fixed-marker"></view>
+</view>

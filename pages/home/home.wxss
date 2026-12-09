@@ -1,0 +1,106 @@
+.home .brand {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  color: #d4e8c2;
+}
+
+.home .sub {
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.altitude-block {
+  margin-top: 56rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.alt-value {
+  font-size: 120rpx;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -2rpx;
+  background: linear-gradient(180deg, #f2f7e8 0%, #c4d86a 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.alt-unit {
+  font-size: 32rpx;
+  color: var(--muted);
+}
+
+.meta-row {
+  margin-top: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta .label {
+  display: block;
+  color: var(--muted);
+  font-size: 22rpx;
+}
+
+.meta .value {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 34rpx;
+  color: var(--ink);
+}
+
+.coords, .address {
+  padding: 28rpx 0 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.row .label, .addr-head .label {
+  color: var(--muted);
+}
+
+.addr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.addr-btn {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.addr-primary {
+  margin-top: 16rpx;
+  font-size: 34rpx;
+}
+
+.addr-empty {
+  margin-top: 16rpx;
+  color: var(--muted);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.osm {
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.actions {
+  margin-top: 40rpx;
+}
+
+.actions .btn-primary {
+  width: 100%;
+}
