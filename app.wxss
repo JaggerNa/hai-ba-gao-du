@@ -1,0 +1,58 @@
+page {
+  --bg: #0f1c17;
+  --bg-elevated: #162820;
+  --ink: #e8f0e6;
+  --muted: #8a9a92;
+  --accent: #c4d86a;
+  --accent-soft: #d4e8c2;
+  --warn: #e0a060;
+  --line: rgba(212, 232, 194, 0.12);
+  --danger: #d07060;
+
+  background: radial-gradient(120% 80% at 50% -10%, #1a3328 0%, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 32rpx 36rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.card-block {
+  margin-top: 28rpx;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3d5a3a 0%, #2a4030 100%);
+  color: var(--accent-soft);
+  border-radius: 16rpx;
+  padding: 22rpx 36rpx;
+  font-size: 28rpx;
+  border: 1rpx solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-soft);
+  border-radius: 16rpx;
+  padding: 18rpx 28rpx;
+  font-size: 26rpx;
+  border: 1rpx solid var(--line);
+}
+
+.disclaimer {
+  margin-top: 40rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
