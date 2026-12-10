@@ -1,37 +1,44 @@
 <view class="page compass">
-  <view class="heading">专业指南针</view>
-  <view class="muted">面对方向 · 磁场传感器</view>
+  <view class="page-status" style="height: {{statusBarHeight}}px;"></view>
+  <view class="page-title">罗盘</view>
+
+  <view class="heading">{{dirText}} {{degreeText}}°</view>
+  <view class="subheading">方位角 {{degreeText}}°</view>
 
   <view class="dial-wrap">
+    <view class="needle-fixed"></view>
     <view class="dial" style="transform: rotate({{ -direction }}deg);">
-      <view class="mark n">北</view>
-      <view class="mark e">东</view>
-      <view class="mark s">南</view>
-      <view class="mark w">西</view>
-      <view class="spoke"></view>
-      <view class="spoke s2"></view>
-      <view class="hub"></view>
+      <view
+        wx:for="{{ticks}}"
+        wx:key="deg"
+        class="tick tick-{{item.kind}}"
+        style="transform: rotate({{item.deg}}deg);"
+      >
+        <view class="tick-line"></view>
+      </view>
+      <view
+        wx:for="{{labels}}"
+        wx:key="deg"
+        class="deg-label"
+        style="transform: rotate({{item.deg}}deg);"
+      >
+        <text class="deg-label-text" style="transform: rotate({{ -item.deg }}deg);">{{item.text}}</text>
+      </view>
+      <view class="cardinal n">北</view>
+      <view class="cardinal e">东</view>
+      <view class="cardinal s">南</view>
+      <view class="cardinal w">西</view>
+      <view class="hub">
+        <view class="hub-rings"></view>
+        <view class="hub-needle"></view>
+        <view class="hub-dot"></view>
+      </view>
     </view>
-    <view class="pointer"></view>
   </view>
 
-  <view class="readout">
-    <view class="deg">{{degreeText}}°</view>
-    <view class="dir">{{dirText}} · {{dirAbbr}}</view>
-  </view>
-
-  <view class="info">
-    <view class="row">
-      <text class="label">罗盘精度</text>
-      <text class="value">{{compassAccuracyText}}</text>
-    </view>
-    <view class="row">
-      <text class="label">垂直精度</text>
-      <text class="value">{{verticalAccuracyText}}</text>
-    </view>
-  </view>
-
-  <view class="disclaimer">
-    方位来自 wx.onCompassChange（约 5 次/秒）。垂直精度来自定位 verticalAccuracy，与罗盘不是同一传感器；Android 上常为 0（本机未提供）。
+  <view class="info-block">
+    <view class="info-line">{{compassAccuracyText}}</view>
+    <view class="info-line">垂直精度 {{verticalAccuracyText}}</view>
+    <view class="info-line place">{{placeText}}</view>
   </view>
 </view>

@@ -1,47 +1,38 @@
 <view class="page home">
-  <view class="brand">海拔高度</view>
-  <view class="sub">当前位置实时参考 · 非测绘结论</view>
+  <view class="page-status" style="height: {{statusBarHeight}}px;"></view>
 
-  <view class="altitude-block">
-    <view class="alt-value">{{altitudeText}}</view>
-    <view class="alt-unit">{{altitudeUnit}}</view>
-  </view>
+  <view class="page-title">海拔高度</view>
+  <view class="header-addr">{{headerAddress}}</view>
+  <view class="header-weather">{{weatherText}}</view>
 
-  <view class="meta-row">
-    <view class="meta">
-      <text class="label">水平精度</text>
-      <text class="value">{{accuracyText}}</text>
+  <view wx:if="{{showAccuracy}}" class="accuracy">海拔精度{{accuracyText}}</view>
+  <view wx:else class="accuracy spacer"></view>
+
+  <view class="disc-stage">
+    <view class="disc-ring" style="transform: rotate({{ -direction }}deg);">
+      <view class="ns-mark n">
+        <view class="ns-tri n-tri"></view>
+        <text class="ns-letter">N</text>
+      </view>
+      <view class="ns-mark s">
+        <view class="ns-tri s-tri"></view>
+        <text class="ns-letter s-letter">S</text>
+      </view>
+      <view class="ring-line"></view>
     </view>
-    <mini-compass direction="{{direction}}"></mini-compass>
-  </view>
-
-  <view class="coords card-block">
-    <view class="row">
-      <text class="label">纬度</text>
-      <text class="value">{{latText}}</text>
-    </view>
-    <view class="row">
-      <text class="label">经度</text>
-      <text class="value">{{lngText}}</text>
+    <view class="disc-core">
+      <view class="disc-label">当前海拔</view>
+      <view class="disc-alt">
+        <text class="disc-num">{{altitudeText}}</text>
+        <text class="disc-unit">{{altitudeUnit}}</text>
+      </view>
     </view>
   </view>
 
-  <view class="address card-block">
-    <view class="addr-head">
-      <text class="label">当前位置</text>
-      <button class="btn-ghost addr-btn" size="mini" bindtap="onRefreshAddress" loading="{{addressLoading}}">刷新地址</button>
-    </view>
-    <view wx:if="{{addressPrimary}}" class="addr-primary">{{addressPrimary}}</view>
-    <view wx:else class="addr-empty">尚未获取地址。配置自有逆地理服务后可点「刷新地址」。</view>
-    <view wx:if="{{addressSecondary}}" class="muted">{{addressSecondary}}</view>
-    <view wx:if="{{osmAttribution}}" class="osm">{{osmAttribution}}</view>
-  </view>
+  <view class="coords">{{coordsText}}</view>
+  <view class="place">{{placeName}}</view>
 
-  <view class="actions card-block">
-    <button class="btn-primary" bindtap="onRefreshLocation" loading="{{locating}}">刷新定位</button>
-  </view>
-
-  <view class="disclaimer">
-    海拔与精度来自设备定位（wx.getLocation，altitude: true），仅供参考。不做速度展示。Android 上垂直精度常为 0。地址数据 © OpenStreetMap，ODbL。
+  <view class="refresh-wrap">
+    <button class="btn-pill refresh-btn" bindtap="onRefreshLocation" loading="{{locating}}">刷新定位</button>
   </view>
 </view>

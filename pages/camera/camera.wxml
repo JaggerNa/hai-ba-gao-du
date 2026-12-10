@@ -1,4 +1,4 @@
-<view class="page camera-page">
+<view class="camera-page">
   <view class="preview-shell aspect-{{aspect}}">
     <camera
       wx:if="{{cameraReady}}"
@@ -8,35 +8,59 @@
       resolution="medium"
       binderror="onCameraError"
     >
-      <cover-view class="wm-overlay style-{{styleId}}">
-        <cover-view class="wm-line brand">海拔高度</cover-view>
-        <cover-view class="wm-line alt">{{wmAltitude}}</cover-view>
-        <cover-view class="wm-line">{{wmCoords}}</cover-view>
-        <cover-view class="wm-line" wx:if="{{wmAddress}}">{{wmAddress}}</cover-view>
-        <cover-view class="wm-line">{{wmTime}}</cover-view>
+      <cover-view class="wm-overlay">
+        <cover-view class="wm-time-row">
+          <cover-view class="wm-time">{{wmTime}}</cover-view>
+          <cover-view class="wm-sep"></cover-view>
+          <cover-view class="wm-date-col">
+            <cover-view class="wm-weekday">{{wmWeekday}}</cover-view>
+            <cover-view class="wm-date">{{wmDate}}</cover-view>
+          </cover-view>
+        </cover-view>
+        <cover-view class="wm-place-row" wx:if="{{wmAddress}}">
+          <cover-image class="wm-pin" src="/assets/wm-pin.png"></cover-image>
+          <cover-view class="wm-place">{{wmAddress}}</cover-view>
+        </cover-view>
+        <cover-view class="wm-alt">海拔 {{wmAltitude}}</cover-view>
+        <cover-view class="wm-coords">{{wmCoords}}</cover-view>
       </cover-view>
       <cover-view wx:if="{{countdown > 0}}" class="countdown-cover">{{countdown}}</cover-view>
     </camera>
     <view wx:else class="cam-fallback">
+      <view class="page-status" style="height: {{statusBarHeight}}px;"></view>
       <text>需要摄像头权限才能预览</text>
-      <button class="btn-primary" bindtap="ensureCamera">授权摄像头</button>
+      <button class="btn-pill btn-accent" bindtap="ensureCamera">授权摄像头</button>
     </view>
   </view>
 
-  <view class="toolbar">
+  <view class="chrome">
     <view class="tool-row">
-      <button class="chip" bindtap="toggleFlash">闪光：{{flashLabel}}</button>
-      <button class="chip" bindtap="toggleDevice">镜头：{{deviceLabel}}</button>
-      <button class="chip" bindtap="cycleAspect">画幅：{{aspectLabel}}</button>
-    </view>
-    <view class="tool-row">
-      <button class="chip" bindtap="cycleStyle">样式：{{styleLabel}}</button>
-      <button class="chip" bindtap="cycleAddressLevel">地址：{{addressLevelLabel}}</button>
-      <button class="chip" bindtap="cycleTimer">定时：{{timerLabel}}</button>
+      <view class="tool" bindtap="toggleFlash">
+        <image class="tool-icon" src="/assets/tool-flash.png" mode="aspectFit"></image>
+      </view>
+      <view class="tool" bindtap="cycleAddressLevel">
+        <image class="tool-icon" src="/assets/tool-pin.png" mode="aspectFit"></image>
+      </view>
+      <view class="tool tool-text" bindtap="cycleAspect">
+        <text class="tool-ratio">{{aspectLabel}}</text>
+      </view>
+      <view class="tool" bindtap="cycleTimer">
+        <image class="tool-icon" src="/assets/tool-droplet.png" mode="aspectFit"></image>
+      </view>
+      <view class="tool" bindtap="toggleDevice">
+        <image class="tool-icon" src="/assets/tool-gauge.png" mode="aspectFit"></image>
+      </view>
     </view>
 
     <view class="shutter-row">
-      <button class="shutter" bindtap="onShutter" disabled="{{shooting}}">{{shooting ? '处理中' : '拍照'}}</button>
+      <view class="gallery" bindtap="onOpenGallery">
+        <image wx:if="{{lastThumb}}" class="gallery-img" src="{{lastThumb}}" mode="aspectFill"></image>
+        <view wx:else class="gallery-empty"></view>
+      </view>
+      <view class="shutter-outer" bindtap="onShutter">
+        <view class="shutter-inner {{shooting ? 'busy' : ''}}"></view>
+      </view>
+      <view class="gallery ghost"></view>
     </view>
   </view>
 
@@ -45,8 +69,4 @@
     class="offscreen-canvas"
     style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
   ></canvas>
-
-  <view class="disclaimer">
-    预览使用 camera 组件；拍照 createCameraContext.takePhoto；合成后 saveImageToPhotosAlbum。需 scope.camera 与 scope.writePhotosAlbum。
-  </view>
 </view>

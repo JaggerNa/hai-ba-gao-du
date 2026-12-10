@@ -1,48 +1,70 @@
-.settings .heading {
-  font-size: 40rpx;
-  font-weight: 650;
-  color: #d4e8c2;
+.settings {
+  padding-bottom: 48rpx;
 }
 
-.group {
-  margin-top: 40rpx;
-  padding-top: 24rpx;
-  border-top: 1rpx solid var(--line);
+.settings-card {
+  margin-top: 28rpx;
+  padding: 28rpx 28rpx 8rpx;
 }
 
-.group-title {
-  font-size: 30rpx;
-  margin-bottom: 16rpx;
-  color: var(--accent-soft);
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8rpx;
 }
 
-.option {
+.row {
   display: flex;
   align-items: center;
-  gap: 16rpx;
-  padding: 18rpx 0;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.row.last {
+  border-bottom: none;
+}
+
+.row-label {
   font-size: 28rpx;
-}
-
-.hint {
-  color: var(--muted);
-  font-size: 22rpx;
-  line-height: 1.5;
-  margin-bottom: 16rpx;
-}
-
-.input {
-  background: rgba(22, 40, 32, 0.9);
-  border: 1rpx solid var(--line);
-  border-radius: 12rpx;
-  padding: 20rpx 24rpx;
   color: var(--ink);
-  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.row-label.wrap {
+  flex: 1;
+  padding-right: 12rpx;
+  line-height: 1.4;
+}
+
+.seg {
+  max-width: 360rpx;
+}
+
+.seg.wide {
+  max-width: 420rpx;
+  flex: 1;
 }
 
 .about-line {
-  padding: 8rpx 0;
+  padding: 10rpx 0;
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.about-line.soft {
   color: var(--muted);
-  font-size: 24rpx;
+  font-size: 22rpx;
   line-height: 1.5;
+}
+
+.url-input {
+  margin: 12rpx 0 24rpx;
+  background: #f5f2ee;
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  font-size: 24rpx;
+  color: var(--ink);
 }

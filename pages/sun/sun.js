@@ -1,25 +1,35 @@
-const { buildSunSchedule, formatCountdown } = require('../../utils/sun')
-const { formatClock } = require('../../utils/format')
+const { buildSunSchedule } = require('../../utils/sun')
+const {
+  formatClock,
+  formatSunDateLine,
+  formatAddressDisplay,
+  getStatusBarHeight
+} = require('../../utils/format')
+const { getSettings } = require('../../utils/settings')
 const { ensureLocationAuth, getLocationOnce } = require('../../utils/location')
 
 Page({
   data: {
+    statusBarHeight: 20,
     ready: false,
     message: '需要当前位置坐标才能推算今日日光时刻。',
-    currentStatus: '',
-    countdownText: '--',
-    nextName: '',
+    dateLine: '',
+    placeText: '',
+    countdownText: '—',
     sunriseText: '--',
     sunsetText: '--',
     goldenMorning: '--',
     goldenEvening: '--',
     blueMorning: '--',
-    blueEvening: '--',
-    disclaimer: ''
+    blueEvening: '--'
   },
 
   timer: null,
   schedule: null,
+
+  onLoad() {
+    this.setData({ statusBarHeight: getStatusBarHeight() })
+  },
 
   onShow() {
     this.tryBuild()
@@ -55,6 +65,14 @@ Page({
       })
   },
 
+  placeLine() {
+    const app = getApp()
+    const address = app.globalData.address
+    if (!address) return ''
+    const fmt = formatAddressDisplay(address, getSettings().addressFormat)
+    return fmt.shortPlace || fmt.primary || ''
+  },
+
   tryBuild() {
     const loc = getApp().globalData.location
     if (!loc) {
@@ -72,15 +90,14 @@ Page({
     this.schedule = schedule
     this.setData({
       ready: true,
-      currentStatus: schedule.currentStatus,
+      dateLine: formatSunDateLine(new Date()),
+      placeText: this.placeLine(),
       sunriseText: formatClock(schedule.sunrise),
       sunsetText: formatClock(schedule.sunset),
-      goldenMorning: `${formatClock(schedule.goldenMorning.start)} – ${formatClock(schedule.goldenMorning.end)}`,
-      goldenEvening: `${formatClock(schedule.goldenEvening.start)} – ${formatClock(schedule.goldenEvening.end)}`,
-      blueMorning: `${formatClock(schedule.blueMorning.start)} – ${formatClock(schedule.blueMorning.end)}`,
-      blueEvening: `${formatClock(schedule.blueEvening.start)} – ${formatClock(schedule.blueEvening.end)}`,
-      disclaimer: schedule.disclaimer,
-      nextName: schedule.next && schedule.next.name ? schedule.next.name : ''
+      goldenMorning: `${formatClock(schedule.goldenMorning.start)}–${formatClock(schedule.goldenMorning.end)}`,
+      goldenEvening: `${formatClock(schedule.goldenEvening.start)}–${formatClock(schedule.goldenEvening.end)}`,
+      blueMorning: `${formatClock(schedule.blueMorning.start)}–${formatClock(schedule.blueMorning.end)}`,
+      blueEvening: `${formatClock(schedule.blueEvening.start)}–${formatClock(schedule.blueEvening.end)}`
     })
     this.tick()
     this.clearTimer()
@@ -89,25 +106,42 @@ Page({
 
   tick() {
     if (!this.schedule || !this.schedule.ok) return
-    // 每分钟可重建一次状态边界；倒计时每秒刷新
     const now = new Date()
-    const rebuilt = buildSunSchedule(
-      getApp().globalData.location.latitude,
-      getApp().globalData.location.longitude,
-      now
-    )
+    const loc = getApp().globalData.location
+    if (!loc) return
+    const rebuilt = buildSunSchedule(loc.latitude, loc.longitude, now)
     if (!rebuilt.ok) return
     this.schedule = rebuilt
-    let countdown = '--'
-    if (rebuilt.next && rebuilt.next.at) {
-      countdown = formatCountdown(rebuilt.next.at.getTime() - now.getTime())
-    } else {
-      countdown = '—'
+
+    // 确认稿倒计时面向下一主要日光事件（日出/日落）
+    const targets = [
+      { at: rebuilt.sunrise, name: '日出' },
+      { at: rebuilt.sunset, name: '日落' }
+    ]
+    let next = null
+    for (let i = 0; i < targets.length; i++) {
+      if (targets[i].at.getTime() > now.getTime()) {
+        next = targets[i]
+        break
+      }
     }
+    let countdown = '今日日出日落已结束'
+    if (next) {
+      countdown = `距${next.name}还有 ${formatCountdownHuman(next.at.getTime() - now.getTime())}`
+    }
+
     this.setData({
-      currentStatus: rebuilt.currentStatus,
       countdownText: countdown,
-      nextName: rebuilt.next && rebuilt.next.name ? rebuilt.next.name : ''
+      dateLine: formatSunDateLine(now)
     })
   }
 })
+
+function formatCountdownHuman(ms) {
+  if (ms == null || ms < 0) return '--'
+  const totalSec = Math.floor(ms / 1000)
+  const h = Math.floor(totalSec / 3600)
+  const m = Math.floor((totalSec % 3600) / 60)
+  if (h > 0) return `${h}小时${m}分`
+  return `${m}分`
+}

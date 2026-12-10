@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "设置"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "设置",
+  "usingComponents": {}
 }

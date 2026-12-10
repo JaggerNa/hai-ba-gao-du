@@ -1,4 +1,5 @@
 {
-  "navigationBarTitleText": "水印相机",
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "相机",
   "usingComponents": {}
 }
