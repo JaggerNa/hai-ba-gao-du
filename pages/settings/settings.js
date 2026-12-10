@@ -1,11 +1,19 @@
 const { getSettings, saveSettings } = require('../../utils/settings')
+const { getStatusBarHeight } = require('../../utils/format')
 
 Page({
   data: {
-    coordFormat: 'dd',
+    statusBarHeight: 20,
+    coordFormat: 'dms',
     altitudeUnit: 'm',
-    addressFormat: 'city_district',
+    addressFormat: 'province_street',
+    showAltitudeAccuracy: true,
+    watermarkFollowUnit: true,
     reverseGeocodeBaseUrl: ''
+  },
+
+  onLoad() {
+    this.setData({ statusBarHeight: getStatusBarHeight() })
   },
 
   onShow() {
@@ -14,26 +22,40 @@ Page({
       coordFormat: s.coordFormat,
       altitudeUnit: s.altitudeUnit,
       addressFormat: s.addressFormat,
+      showAltitudeAccuracy: !!s.showAltitudeAccuracy,
+      watermarkFollowUnit: s.watermarkFollowUnit !== false,
       reverseGeocodeBaseUrl: s.reverseGeocodeBaseUrl || ''
     })
   },
 
   onCoordFormat(e) {
-    const coordFormat = e.detail.value
+    const coordFormat = e.currentTarget.dataset.value
     saveSettings({ coordFormat })
     this.setData({ coordFormat })
   },
 
   onAltitudeUnit(e) {
-    const altitudeUnit = e.detail.value
+    const altitudeUnit = e.currentTarget.dataset.value
     saveSettings({ altitudeUnit })
     this.setData({ altitudeUnit })
   },
 
   onAddressFormat(e) {
-    const addressFormat = e.detail.value
+    const addressFormat = e.currentTarget.dataset.value
     saveSettings({ addressFormat })
     this.setData({ addressFormat })
+  },
+
+  onToggleAccuracy() {
+    const showAltitudeAccuracy = !this.data.showAltitudeAccuracy
+    saveSettings({ showAltitudeAccuracy })
+    this.setData({ showAltitudeAccuracy })
+  },
+
+  onToggleWmUnit() {
+    const watermarkFollowUnit = !this.data.watermarkFollowUnit
+    saveSettings({ watermarkFollowUnit })
+    this.setData({ watermarkFollowUnit })
   },
 
   onBaseUrlInput(e) {

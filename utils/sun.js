@@ -122,46 +122,47 @@ function buildSunSchedule(lat, lng, nowInput) {
   }
 
   const { sunrise, sunset } = times
+  // 确认稿：日出后黄金 / 日落前黄金；日出前蓝调 / 日落后蓝调；窗口均为 ±30 分钟
   const goldenMorning = {
-    start: new Date(sunrise.getTime() - WINDOW_MS),
+    start: sunrise,
     end: new Date(sunrise.getTime() + WINDOW_MS),
-    label: '清晨黄金时刻'
+    label: '日出后黄金'
   }
   const goldenEvening = {
     start: new Date(sunset.getTime() - WINDOW_MS),
-    end: new Date(sunset.getTime() + WINDOW_MS),
-    label: '傍晚黄金时刻'
+    end: sunset,
+    label: '日落前黄金'
   }
   const blueMorning = {
     start: new Date(sunrise.getTime() - WINDOW_MS),
     end: sunrise,
-    label: '清晨蓝调时刻'
+    label: '日出前蓝调'
   }
   const blueEvening = {
     start: sunset,
     end: new Date(sunset.getTime() + WINDOW_MS),
-    label: '傍晚蓝调时刻'
+    label: '日落后蓝调'
   }
 
   const events = [
-    { at: blueMorning.start, name: '清晨蓝调开始' },
+    { at: blueMorning.start, name: '日出前蓝调' },
     { at: sunrise, name: '日出' },
-    { at: goldenMorning.end, name: '清晨黄金结束' },
-    { at: goldenEvening.start, name: '傍晚黄金开始' },
+    { at: goldenMorning.end, name: '日出后黄金结束' },
+    { at: goldenEvening.start, name: '日落前黄金' },
     { at: sunset, name: '日落' },
-    { at: blueEvening.end, name: '傍晚蓝调结束' }
+    { at: blueEvening.end, name: '日落后蓝调结束' }
   ].sort((a, b) => a.at - b.at)
 
   let currentStatus = '日间'
   const t = now.getTime()
   if (t >= blueMorning.start.getTime() && t < sunrise.getTime()) {
-    currentStatus = '清晨蓝调'
+    currentStatus = '日出前蓝调'
   } else if (t >= sunrise.getTime() && t <= goldenMorning.end.getTime()) {
-    currentStatus = '清晨黄金'
+    currentStatus = '日出后黄金'
   } else if (t >= goldenEvening.start.getTime() && t < sunset.getTime()) {
-    currentStatus = '傍晚黄金'
+    currentStatus = '日落前黄金'
   } else if (t >= sunset.getTime() && t <= blueEvening.end.getTime()) {
-    currentStatus = '傍晚蓝调'
+    currentStatus = '日落后蓝调'
   } else if (t < blueMorning.start.getTime()) {
     currentStatus = '日出前'
   } else if (t > blueEvening.end.getTime()) {

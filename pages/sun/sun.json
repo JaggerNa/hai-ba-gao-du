@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "日光时刻"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "日光",
+  "usingComponents": {}
 }

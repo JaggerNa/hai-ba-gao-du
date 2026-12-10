@@ -1,43 +1,66 @@
 <view class="page sun">
-  <view class="heading">日光时刻</view>
-  <view class="muted">离线推算 · 日出日落 ±30 分钟</view>
+  <view class="page-status" style="height: {{statusBarHeight}}px;"></view>
+  <view class="page-title">日光</view>
 
-  <view wx:if="{{!ready}}" class="empty">
-    <view class="empty-text">{{message}}</view>
-    <button class="btn-primary" bindtap="onNeedLocation">获取当前位置后计算</button>
-  </view>
+  <block wx:if="{{!ready}}">
+    <view class="empty">
+      <view class="empty-text">{{message}}</view>
+      <button class="btn-pill btn-accent" bindtap="onNeedLocation">获取当前位置后计算</button>
+    </view>
+  </block>
 
   <block wx:else>
-    <view class="status-card">
-      <view class="status-label">当前状态</view>
-      <view class="status-value">{{currentStatus}}</view>
-      <view class="countdown">距下一状态：{{countdownText}}</view>
-      <view class="next-name muted">{{nextName}}</view>
+    <view class="date-line">{{dateLine}}</view>
+    <view class="place-line">{{placeText}}</view>
+
+    <view class="sun-art">
+      <view class="cloud c1"></view>
+      <view class="cloud c2"></view>
+      <view class="sun-disc r5"></view>
+      <view class="sun-disc r4"></view>
+      <view class="sun-disc r3"></view>
+      <view class="sun-disc r2"></view>
+      <view class="sun-disc r1"></view>
+      <view class="cloud c3"></view>
+      <view class="cloud c4"></view>
     </view>
 
-    <view class="grid">
-      <view class="cell">
-        <view class="cell-label">日出</view>
-        <view class="cell-value">{{sunriseText}}</view>
+    <view class="time-card">
+      <view class="half">
+        <view class="half-label">日出</view>
+        <view class="half-value">{{sunriseText}}</view>
       </view>
-      <view class="cell">
-        <view class="cell-label">日落</view>
-        <view class="cell-value">{{sunsetText}}</view>
+      <view class="vdiv"></view>
+      <view class="half">
+        <view class="half-label">日落</view>
+        <view class="half-value">{{sunsetText}}</view>
       </view>
     </view>
 
-    <view class="section">
-      <view class="section-title">黄金时刻</view>
-      <view class="line">清晨 {{goldenMorning}}</view>
-      <view class="line">傍晚 {{goldenEvening}}</view>
+    <view class="time-card">
+      <view class="half">
+        <view class="half-label">日出后黄金</view>
+        <view class="half-value range">{{goldenMorning}}</view>
+      </view>
+      <view class="vdiv"></view>
+      <view class="half">
+        <view class="half-label">日落前黄金</view>
+        <view class="half-value range">{{goldenEvening}}</view>
+      </view>
     </view>
 
-    <view class="section">
-      <view class="section-title">蓝调时刻</view>
-      <view class="line">清晨 {{blueMorning}}</view>
-      <view class="line">傍晚 {{blueEvening}}</view>
+    <view class="time-card">
+      <view class="half">
+        <view class="half-label">日出前蓝调</view>
+        <view class="half-value range">{{blueMorning}}</view>
+      </view>
+      <view class="vdiv"></view>
+      <view class="half">
+        <view class="half-label">日落后蓝调</view>
+        <view class="half-value range">{{blueEvening}}</view>
+      </view>
     </view>
 
-    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="countdown-pill">{{countdownText}}</view>
   </block>
 </view>

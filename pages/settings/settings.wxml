@@ -1,66 +1,92 @@
 <view class="page settings">
-  <view class="heading">格式与单位</view>
-  <view class="muted">仅影响本机展示，存本地</view>
+  <view class="page-status" style="height: {{statusBarHeight}}px;"></view>
+  <view class="page-title">设置</view>
 
-  <view class="group">
-    <view class="group-title">坐标格式</view>
-    <radio-group bindchange="onCoordFormat">
-      <label class="option">
-        <radio value="dd" checked="{{coordFormat === 'dd'}}" color="#c4d86a" />
-        <text>十进制度（DD）</text>
-      </label>
-      <label class="option">
-        <radio value="dms" checked="{{coordFormat === 'dms'}}" color="#c4d86a" />
-        <text>度分秒（DMS）</text>
-      </label>
-    </radio-group>
+  <view class="card settings-card">
+    <view class="card-title">单位与格式</view>
+
+    <view class="row">
+      <text class="row-label">海拔单位</text>
+      <view class="seg">
+        <view
+          class="seg-item {{altitudeUnit === 'm' ? 'active' : ''}}"
+          data-value="m"
+          bindtap="onAltitudeUnit"
+        >米</view>
+        <view
+          class="seg-item {{altitudeUnit === 'ft' ? 'active' : ''}}"
+          data-value="ft"
+          bindtap="onAltitudeUnit"
+        >英尺</view>
+      </view>
+    </view>
+
+    <view class="row">
+      <text class="row-label">坐标格式</text>
+      <view class="seg">
+        <view
+          class="seg-item {{coordFormat === 'dms' ? 'active' : ''}}"
+          data-value="dms"
+          bindtap="onCoordFormat"
+        >DMS</view>
+        <view
+          class="seg-item {{coordFormat === 'dd' ? 'active' : ''}}"
+          data-value="dd"
+          bindtap="onCoordFormat"
+        >十进制</view>
+      </view>
+    </view>
+
+    <view class="row last">
+      <text class="row-label">地址显示</text>
+      <view class="seg wide">
+        <view
+          class="seg-item {{addressFormat === 'province_street' ? 'active' : ''}}"
+          data-value="province_street"
+          bindtap="onAddressFormat"
+        >省市街道</view>
+        <view
+          class="seg-item {{addressFormat === 'detail' ? 'active' : ''}}"
+          data-value="detail"
+          bindtap="onAddressFormat"
+        >详细地址</view>
+      </view>
+    </view>
   </view>
 
-  <view class="group">
-    <view class="group-title">海拔单位</view>
-    <radio-group bindchange="onAltitudeUnit">
-      <label class="option">
-        <radio value="m" checked="{{altitudeUnit === 'm'}}" color="#c4d86a" />
-        <text>米（m）</text>
-      </label>
-      <label class="option">
-        <radio value="ft" checked="{{altitudeUnit === 'ft'}}" color="#c4d86a" />
-        <text>英尺（ft）</text>
-      </label>
-    </radio-group>
+  <view class="card settings-card">
+    <view class="card-title">显示</view>
+    <view class="row">
+      <text class="row-label">显示海拔精度</text>
+      <view
+        class="toggle {{showAltitudeAccuracy ? 'on' : ''}}"
+        bindtap="onToggleAccuracy"
+      >
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row last">
+      <text class="row-label wrap">水印默认单位跟随设置</text>
+      <view
+        class="toggle {{watermarkFollowUnit ? 'on' : ''}}"
+        bindtap="onToggleWmUnit"
+      >
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
   </view>
 
-  <view class="group">
-    <view class="group-title">地址显示</view>
-    <radio-group bindchange="onAddressFormat">
-      <label class="option">
-        <radio value="city_district" checked="{{addressFormat === 'city_district'}}" color="#c4d86a" />
-        <text>市·区</text>
-      </label>
-      <label class="option">
-        <radio value="detail" checked="{{addressFormat === 'detail'}}" color="#c4d86a" />
-        <text>详细地址（缺小区则降级）</text>
-      </label>
-    </radio-group>
-  </view>
-
-  <view class="group">
-    <view class="group-title">逆地理服务</view>
-    <view class="hint">填写自有后端根地址（勿把公共 Nominatim 写进小程序）。生产环境应自建 Nominatim。</view>
+  <view class="card settings-card">
+    <view class="card-title">关于</view>
+    <view class="about-line">数据来源 OpenStreetMap</view>
+    <view class="about-line">版本 1.0.0</view>
+    <view class="about-line soft">逆地理请配置自有后端（不上传用户数据到微信云）</view>
     <input
-      class="input"
+      class="url-input"
       placeholder="https://your-api.example.com"
       value="{{reverseGeocodeBaseUrl}}"
       bindinput="onBaseUrlInput"
       bindblur="onBaseUrlBlur"
     />
-  </view>
-
-  <view class="group about">
-    <view class="group-title">关于与署名</view>
-    <view class="about-line">地址数据 © OpenStreetMap contributors</view>
-    <view class="about-line">数据许可：ODbL（openstreetmap.org/copyright）</view>
-    <view class="about-line">海拔仅供参考，不构成测绘或医疗结论。</view>
-    <view class="about-line">主体：个体户 · V1 不做云端用户数据上传。</view>
   </view>
 </view>

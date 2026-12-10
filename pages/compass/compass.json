@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "专业指南针"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "罗盘",
+  "usingComponents": {}
 }

@@ -1,106 +1,178 @@
-.home .brand {
-  font-size: 48rpx;
-  font-weight: 700;
-  letter-spacing: 4rpx;
-  color: #d4e8c2;
-}
-
-.home .sub {
-  margin-top: 8rpx;
-  color: var(--muted);
-  font-size: 24rpx;
-}
-
-.altitude-block {
-  margin-top: 56rpx;
+.home {
   display: flex;
-  align-items: baseline;
-  gap: 12rpx;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 32rpx;
 }
 
-.alt-value {
-  font-size: 120rpx;
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: -2rpx;
-  background: linear-gradient(180deg, #f2f7e8 0%, #c4d86a 100%);
-  -webkit-background-clip: text;
-  color: transparent;
+.header-addr {
+  margin-top: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.alt-unit {
-  font-size: 32rpx;
-  color: var(--muted);
+.header-weather {
+  margin-top: 8rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--ink-secondary);
 }
 
-.meta-row {
-  margin-top: 36rpx;
+.accuracy {
+  margin-top: 48rpx;
+  font-size: 24rpx;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.accuracy.spacer {
+  min-height: 24rpx;
+  visibility: hidden;
+}
+
+.disc-stage {
+  margin-top: 28rpx;
+  width: 460rpx;
+  height: 460rpx;
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
-.meta .label {
-  display: block;
-  color: var(--muted);
-  font-size: 22rpx;
+.disc-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255, 255, 255, 0.75);
+  box-sizing: border-box;
+  transition: transform 0.12s linear;
 }
 
-.meta .value {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 34rpx;
+.ring-line {
+  position: absolute;
+  inset: 10rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.35);
+}
+
+.ns-mark {
+  position: absolute;
+  left: 50%;
+  width: 40rpx;
+  height: 40rpx;
+  transform: translateX(-50%);
+}
+
+.ns-mark.n {
+  top: -4rpx;
+}
+
+.ns-mark.s {
+  bottom: -4rpx;
+}
+
+.ns-tri {
+  width: 0;
+  height: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 18rpx solid transparent;
+  border-right: 18rpx solid transparent;
+}
+
+.n-tri {
+  top: 0;
+  border-bottom: 28rpx solid #e04545;
+}
+
+.s-tri {
+  bottom: 0;
+  border-top: 28rpx solid rgba(255, 255, 255, 0.92);
+}
+
+.ns-letter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 16rpx;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 1;
+}
+
+.ns-mark.n .ns-letter {
+  top: 8rpx;
+  color: #fff;
+}
+
+.ns-mark.s .ns-letter {
+  bottom: 8rpx;
+  color: #555;
+}
+
+.disc-core {
+  width: 340rpx;
+  height: 340rpx;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 16rpx 40rpx rgba(243, 116, 35, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.disc-label {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 28rpx;
+  margin-bottom: 8rpx;
+}
+
+.disc-alt {
+  display: flex;
+  align-items: baseline;
+  color: #fff;
+}
+
+.disc-num {
+  font-size: 108rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2rpx;
+}
+
+.disc-unit {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-left: 4rpx;
+}
+
+.coords {
+  margin-top: 48rpx;
+  text-align: center;
+  font-size: 28rpx;
   color: var(--ink);
 }
 
-.coords, .address {
-  padding: 28rpx 0 0;
-  border-top: 1rpx solid var(--line);
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10rpx 0;
-}
-
-.row .label, .addr-head .label {
-  color: var(--muted);
-}
-
-.addr-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.addr-btn {
-  margin: 0;
-  line-height: 1.6;
-}
-
-.addr-primary {
+.place {
   margin-top: 16rpx;
-  font-size: 34rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.addr-empty {
-  margin-top: 16rpx;
-  color: var(--muted);
-  font-size: 26rpx;
-  line-height: 1.5;
-}
-
-.osm {
-  margin-top: 12rpx;
-  font-size: 20rpx;
-  color: var(--muted);
-}
-
-.actions {
+.refresh-wrap {
   margin-top: 40rpx;
 }
 
-.actions .btn-primary {
-  width: 100%;
+.refresh-btn {
+  margin: 0;
+  line-height: 72rpx;
 }

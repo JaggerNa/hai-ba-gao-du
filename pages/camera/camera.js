@@ -3,47 +3,36 @@ const {
   formatAltitude,
   formatCoords,
   formatAddressDisplay,
-  formatDateTime
+  formatWatermarkTime,
+  getStatusBarHeight
 } = require('../../utils/format')
 const { ensureLocationAuth, getLocationOnce } = require('../../utils/location')
 
 const FLASH_CYCLE = ['off', 'on', 'auto', 'torch']
-const FLASH_LABEL = { off: '关', on: '开', auto: '自动', torch: '常亮' }
-const ASPECT_CYCLE = ['full', '43', '11']
+const ASPECT_CYCLE = ['43', 'full', '11']
 const ASPECT_LABEL = { full: '全屏', '43': '4:3', '11': '1:1' }
-const STYLE_CYCLE = ['classic', 'minimal', 'card', 'film']
-const STYLE_LABEL = {
-  classic: '经典',
-  minimal: '极简',
-  card: '卡片',
-  film: '胶片'
-}
-const ADDR_CYCLE = ['none', 'city', 'detail']
-const ADDR_LABEL = { none: '不显示', city: '市·区', detail: '详细' }
+const ADDR_CYCLE = ['city', 'detail', 'none']
 const TIMER_CYCLE = [0, 3, 5, 10]
-const TIMER_LABEL = { 0: '关', 3: '3秒', 5: '5秒', 10: '10秒' }
 
 Page({
   data: {
+    statusBarHeight: 20,
     cameraReady: false,
     devicePosition: 'back',
-    deviceLabel: '后',
     flash: 'off',
-    flashLabel: '关',
-    aspect: 'full',
-    aspectLabel: '全屏',
-    styleId: 'classic',
-    styleLabel: '经典',
+    aspect: '43',
+    aspectLabel: '4:3',
     addressLevel: 'city',
-    addressLevelLabel: '市·区',
     timerSec: 0,
-    timerLabel: '关',
     countdown: 0,
     shooting: false,
     wmAltitude: '--',
     wmCoords: '--',
     wmAddress: '',
     wmTime: '',
+    wmWeekday: '',
+    wmDate: '',
+    lastThumb: '',
     canvasWidth: 1080,
     canvasHeight: 1440
   },
@@ -51,11 +40,20 @@ Page({
   countdownTimer: null,
   clockTimer: null,
 
+  onLoad() {
+    this.setData({ statusBarHeight: getStatusBarHeight() })
+  },
+
   onShow() {
     this.ensureCamera()
     this.refreshWmFields()
     this.clockTimer = setInterval(() => {
-      this.setData({ wmTime: formatDateTime(new Date()) })
+      const t = formatWatermarkTime(new Date())
+      this.setData({
+        wmTime: t.time,
+        wmWeekday: t.weekday,
+        wmDate: t.date
+      })
     }, 1000)
   },
 
@@ -114,24 +112,29 @@ Page({
     const app = getApp()
     const loc = app.globalData.location
     const address = app.globalData.address
-    const alt = formatAltitude(loc && loc.altitude, settings.altitudeUnit)
+    const unit =
+      settings.watermarkFollowUnit === false ? 'm' : settings.altitudeUnit
+    const alt = formatAltitude(loc && loc.altitude, unit, { decimals: 1 })
     const coords = loc
       ? formatCoords(loc.latitude, loc.longitude, settings.coordFormat)
-      : { combined: '经纬度未知' }
+      : { cameraCombined: '经纬度未知' }
 
     let wmAddress = ''
     const level = this.data.addressLevel
     if (level !== 'none' && address) {
-      const fmt = level === 'detail' ? 'detail' : 'city_district'
+      const fmt = level === 'detail' ? 'detail' : 'province_street'
       const shown = formatAddressDisplay(address, fmt)
-      wmAddress = shown.primary || ''
+      wmAddress = shown.cameraPlace || shown.shortPlace || shown.primary || ''
     }
 
+    const t = formatWatermarkTime(new Date())
     this.setData({
-      wmAltitude: `${alt.valueText} ${alt.unitLabel}`,
-      wmCoords: coords.combined,
+      wmAltitude: `${alt.valueText}${alt.shortUnit}`,
+      wmCoords: coords.cameraCombined || coords.combined,
       wmAddress,
-      wmTime: formatDateTime(new Date())
+      wmTime: t.time,
+      wmWeekday: t.weekday,
+      wmDate: t.date
     })
 
     if (!loc) {
@@ -148,15 +151,16 @@ Page({
   toggleFlash() {
     const idx = FLASH_CYCLE.indexOf(this.data.flash)
     const next = FLASH_CYCLE[(idx + 1) % FLASH_CYCLE.length]
-    this.setData({ flash: next, flashLabel: FLASH_LABEL[next] })
+    this.setData({ flash: next })
+    wx.showToast({
+      title: `闪光：${{ off: '关', on: '开', auto: '自动', torch: '常亮' }[next]}`,
+      icon: 'none'
+    })
   },
 
   toggleDevice() {
     const next = this.data.devicePosition === 'back' ? 'front' : 'back'
-    this.setData({
-      devicePosition: next,
-      deviceLabel: next === 'back' ? '后' : '前'
-    })
+    this.setData({ devicePosition: next })
   },
 
   cycleAspect() {
@@ -165,28 +169,25 @@ Page({
     this.setData({ aspect: next, aspectLabel: ASPECT_LABEL[next] })
   },
 
-  cycleStyle() {
-    const idx = STYLE_CYCLE.indexOf(this.data.styleId)
-    const next = STYLE_CYCLE[(idx + 1) % STYLE_CYCLE.length]
-    this.setData({ styleId: next, styleLabel: STYLE_LABEL[next] })
-  },
-
   cycleAddressLevel() {
     const idx = ADDR_CYCLE.indexOf(this.data.addressLevel)
     const next = ADDR_CYCLE[(idx + 1) % ADDR_CYCLE.length]
-    this.setData({
-      addressLevel: next,
-      addressLevelLabel: ADDR_LABEL[next]
-    })
+    this.setData({ addressLevel: next })
     this.refreshWmFields()
+    wx.showToast({
+      title:
+        next === 'none' ? '隐藏地点' : next === 'detail' ? '详细地址' : '市·区',
+      icon: 'none'
+    })
   },
 
   cycleTimer() {
     const idx = TIMER_CYCLE.indexOf(this.data.timerSec)
     const next = TIMER_CYCLE[(idx + 1) % TIMER_CYCLE.length]
-    this.setData({
-      timerSec: next,
-      timerLabel: TIMER_LABEL[next]
+    this.setData({ timerSec: next })
+    wx.showToast({
+      title: next ? `定时 ${next}s` : '定时关',
+      icon: 'none'
     })
   },
 
@@ -196,6 +197,14 @@ Page({
       this.countdownTimer = null
     }
     this.setData({ countdown: 0 })
+  },
+
+  onOpenGallery() {
+    if (!this.data.lastThumb) return
+    wx.previewImage({
+      urls: [this.data.lastThumb],
+      current: this.data.lastThumb
+    })
   },
 
   onShutter() {
@@ -230,8 +239,11 @@ Page({
       quality: 'high',
       success: (res) => {
         this.composeWatermark(res.tempImagePath)
-          .then((outPath) => this.saveToAlbum(outPath))
-          .then(() => {
+          .then((outPath) =>
+            this.saveToAlbum(outPath).then(() => outPath)
+          )
+          .then((outPath) => {
+            this.setData({ lastThumb: outPath })
             wx.showToast({ title: '已保存到相册', icon: 'success' })
           })
           .catch((err) => {
@@ -290,58 +302,48 @@ Page({
             const canvas = wx.createCanvasContext('wmCanvas')
             canvas.drawImage(tempPath, sx, sy, sw, sh, 0, 0, drawW, drawH)
 
-            const styleId = that.data.styleId
-            const pad = Math.max(16, Math.floor(drawW * 0.04))
-            const fontAlt = Math.max(28, Math.floor(drawW * 0.045))
-            const fontLine = Math.max(18, Math.floor(drawW * 0.028))
+            const pad = Math.max(18, Math.floor(drawW * 0.045))
+            const timeSize = Math.max(42, Math.floor(drawW * 0.075))
+            const small = Math.max(16, Math.floor(drawW * 0.028))
+            const line = Math.max(18, Math.floor(drawW * 0.032))
             let textY = drawH - pad
 
-            const lines = []
-            if (styleId !== 'minimal') {
-              lines.push({ text: '海拔高度', size: fontLine, bold: false })
-            }
-            lines.push({ text: that.data.wmAltitude, size: fontAlt, bold: true })
-            lines.push({ text: that.data.wmCoords, size: fontLine, bold: false })
-            if (that.data.wmAddress) {
-              lines.push({ text: that.data.wmAddress, size: fontLine, bold: false })
-            }
-            lines.push({ text: that.data.wmTime, size: fontLine, bold: false })
-
-            const blockH =
-              lines.reduce((sum, l) => sum + l.size + 8, 0) + pad * 0.5
-            if (styleId === 'card') {
-              canvas.setFillStyle('rgba(0,0,0,0.35)')
-              canvas.fillRect(
-                pad * 0.5,
-                drawH - blockH - pad * 0.5,
-                drawW - pad,
-                blockH
-              )
-            }
-
-            for (let i = lines.length - 1; i >= 0; i--) {
-              const line = lines[i]
-              canvas.setFillStyle('#ffffff')
-              canvas.setFontSize(line.size)
+            function strokeFill(text, x, y, size, bold) {
+              canvas.setFontSize(size)
               canvas.setTextAlign('left')
-              // 简易描边增强可读性
               canvas.setStrokeStyle('rgba(0,0,0,0.55)')
-              canvas.setLineWidth(3)
-              canvas.strokeText(line.text, pad, textY)
-              canvas.fillText(line.text, pad, textY)
-              textY -= line.size + 8
+              canvas.setLineWidth(Math.max(2, Math.floor(size * 0.08)))
+              canvas.strokeText(text, x, y)
+              canvas.setFillStyle('#ffffff')
+              canvas.fillText(text, x, y)
             }
 
-            if (styleId === 'film') {
-              canvas.setFillStyle('#111')
-              canvas.fillRect(0, 0, drawW, Math.floor(drawH * 0.04))
-              canvas.fillRect(
-                0,
-                drawH - Math.floor(drawH * 0.04),
-                drawW,
-                Math.floor(drawH * 0.04)
-              )
+            // bottom-up: coords, altitude, place, then time row
+            strokeFill(that.data.wmCoords || '', pad, textY, line)
+            textY -= line + 8
+            strokeFill(`海拔 ${that.data.wmAltitude}`, pad, textY, line)
+            textY -= line + 8
+            if (that.data.wmAddress) {
+              strokeFill(that.data.wmAddress, pad + Math.floor(small * 1.2), textY, line)
+              textY -= line + 14
+            } else {
+              textY -= 6
             }
+
+            const timeY = textY
+            strokeFill(that.data.wmTime, pad, timeY, timeSize, true)
+            // approximate time width
+            const timeWidth = that.data.wmTime.length * timeSize * 0.62
+            const sepX = pad + timeWidth + 10
+            canvas.setStrokeStyle('rgba(255,255,255,0.9)')
+            canvas.setLineWidth(2)
+            canvas.beginPath()
+            canvas.moveTo(sepX, timeY - timeSize * 0.85)
+            canvas.lineTo(sepX, timeY)
+            canvas.stroke()
+            const dateX = sepX + 12
+            strokeFill(that.data.wmWeekday, dateX, timeY - small - 4, small)
+            strokeFill(that.data.wmDate, dateX, timeY, small)
 
             canvas.draw(false, () => {
               setTimeout(() => {

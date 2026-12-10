@@ -7,17 +7,18 @@
     "pages/settings/settings"
   ],
   "window": {
+    "navigationStyle": "custom",
     "navigationBarTitleText": "海拔高度",
-    "navigationBarBackgroundColor": "#0f1c17",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#0f1c17",
-    "backgroundTextStyle": "light"
+    "navigationBarBackgroundColor": "#61BBC6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FBF7F4",
+    "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#8a9a92",
-    "selectedColor": "#d4e8c2",
-    "backgroundColor": "#0f1c17",
-    "borderStyle": "black",
+    "color": "#7a7a7a",
+    "selectedColor": "#F37423",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/home/home",
